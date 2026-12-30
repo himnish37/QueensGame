@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queens — Logic Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app">
+    <header class="header">
+      <div class="title-group">
+        <div class="logo-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Queens</h1>
+          <p class="subtitle">One queen per row, column &amp; region. No touching.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-pill">
+          <span class="stat-label">Time</span>
+          <span id="timer" class="stat-value">00:00</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Best</span>
+          <span id="best-time" class="stat-value">--:--</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="difficulty-bar" role="tablist" aria-label="Difficulty">
+      <button class="diff-btn active" data-diff="easy" role="tab" aria-selected="true">
+        Easy <span>6×6</span>
+      </button>
+      <button class="diff-btn" data-diff="normal" role="tab" aria-selected="false">
+        Normal <span>8×8</span>
+      </button>
+      <button class="diff-btn" data-diff="hard" role="tab" aria-selected="false">
+        Hard <span>9×9</span>
+      </button>
+    </div>
+
+    <main class="board-wrapper">
+      <div id="board" class="board" aria-label="Queens puzzle board"></div>
+    </main>
+
+    <div class="status-bar">
+      <span id="queen-count">Queens: 0 / 6</span>
+      <span id="status-message" class="status-message"></span>
+    </div>
+
+    <div class="controls">
+      <button id="btn-undo" class="ctrl-btn" title="Undo last move">Undo</button>
+      <button id="btn-hint" class="ctrl-btn" title="Reveal a correct queen or spot a mistake">Hint</button>
+      <button id="btn-clear" class="ctrl-btn" title="Clear the board">Clear</button>
+      <button id="btn-new" class="ctrl-btn primary" title="Generate a new puzzle">New Game</button>
+    </div>
+
+    <div class="options-row">
+      <label class="toggle">
+        <input type="checkbox" id="toggle-autox" checked />
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">Auto-X blocked cells</span>
+      </label>
+      <span class="tip">Click: X → Queen · Drag: Mark X · Right-click: Queen</span>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card">
+      <div class="modal-crown" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor">
+          <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+        </svg>
+      </div>
+      <h2 id="win-title">Puzzle Solved!</h2>
+      <p id="win-subtitle" class="modal-subtitle">Flawless royal placement.</p>
+      <div class="modal-stats">
+        <div>
+          <span class="modal-stat-label">Difficulty</span>
+          <strong id="win-diff">Easy</strong>
+        </div>
+        <div>
+          <span class="modal-stat-label">Time</span>
+          <strong id="win-time">00:00</strong>
+        </div>
+      </div>
+      <button id="btn-play-again" class="ctrl-btn primary full-width">Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
